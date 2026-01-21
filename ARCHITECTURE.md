@@ -2,6 +2,10 @@
 
 This explains the technical side of things - what happens when you draw, how data moves between computers, and why we made certain choices.
 
+**Live App:** https://collabarative-canvas-production.up.railway.app/  
+**Source Code:** https://github.com/hiox2004/collabarative-canvas  
+**Tech Stack:** Node.js + Express + Socket.io on the backend, Vanilla JavaScript on the frontend
+
 ## The Big Picture
 
 ```
@@ -251,6 +255,24 @@ Cheap way to give people identity without needing a login system.
 
 **Separate cursor canvas:**
 Keeps cursor rendering from interfering with drawing. Cursors aren't part of the saved drawing, just a temporary UI element.
+
+## Deployment
+
+This app is deployed on Railway. Both the backend (Node.js server) and frontend (static HTML/CSS/JS) run on a single Railway service.
+
+**How it works:**
+- Express serves the client files (HTML, CSS, JS) as static content from the `/client` folder
+- Socket.io handles WebSocket connections on the same port
+- The server automatically listens on the port Railway assigns (via `process.env.PORT`)
+- No configuration needed — Railway detects the Node.js project and runs `npm start`
+
+**To deploy your own:**
+1. Push to GitHub
+2. Go to railway.app and connect your repo
+3. Railway auto-deploys and gives you a live URL
+4. Share the URL with anyone
+
+The live version at https://collabarative-canvas-production.up.railway.app/ uses the exact same code, just running on Railway's servers instead of localhost.
 
 ## Testing It
 

@@ -2,6 +2,9 @@
 
 A real-time drawing app where multiple people can draw together on the same canvas. Think of it like a shared whiteboard on the internet.
 
+**Live Demo:** https://collabarative-canvas-production.up.railway.app/  
+**GitHub:** https://github.com/hiox2004/collabarative-canvas
+
 ## What You Can Do
 
 - **Draw in real-time** - When you draw something, other people see it instantly
@@ -29,6 +32,10 @@ npm start
 Now open your web browser and go to `http://localhost:3000`. You should see a white canvas with a toolbar on top.
 
 To test with multiple people, just open a second browser tab and go to the same URL. Draw in one tab and watch it show up in the other tab instantly.
+
+## Already Deployed?
+
+Just go to https://collabarative-canvas-production.up.railway.app/ — no setup needed. Open it in multiple tabs or share the link with friends. It's live on Railway and works immediately.
 
 ## How to Use It
 
@@ -106,6 +113,18 @@ npm run dev
 
 This uses nodemon, which automatically restarts the server when you save files. Makes testing faster.
 
+## Deploying Your Own Version
+
+**Using Railway (recommended):**
+1. Push your code to GitHub
+2. Go to https://railway.app
+3. Create a new project from your GitHub repo
+4. Railway auto-detects Node.js and deploys automatically
+5. Get your live URL in the Environments section
+6. Share it with others
+
+That's it. No configuration needed. Node.js, npm install, and npm start all happen automatically.
+
 ## Known Limitations
 
 - No saving drawings - when you refresh the page, it's gone
@@ -113,6 +132,19 @@ This uses nodemon, which automatically restarts the server when you save files. 
 - Doesn't work on phones or tablets (mouse-only)
 - If you have tons of people drawing really fast, it might get slow
 - Eraser only works on things drawn after it was invented (can't erase strokes from before you turn it on... wait, that's how erasers work in real life too)
+How It Works
+
+At a high level:
+- **Client** sends drawing commands and cursor positions to the server
+- **Server** keeps a history of everything and broadcasts to all connected clients
+- **Everyone's canvas** ends up identical because they process the same events in the same order
+- **Undo/Redo** work by moving a pointer through the history and redrawing the canvas
+
+For the deep dive, check out ARCHITECTURE.md.
+
+## Contributing
+
+Want to improve it? Fork the repo, make changes, and open a PR. Some ideas: save to database, mobile support, more brush styles, or shape tools.
 
 ## Ideas for the Future
 
